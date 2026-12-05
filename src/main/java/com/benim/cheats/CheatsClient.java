@@ -2,26 +2,27 @@ package com.benim.cheats;
 
 import com.benim.cheats.gui.ClickGui;
 import com.benim.cheats.module.ModuleManager;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 
 public class CheatsClient implements ClientModInitializer {
     /** GLFW_KEY_RIGHT_SHIFT */
-    private static final int RIGHT_SHIFT = 344;
+    private static final int OPEN_KEY = 344;
+    private boolean wasDown;
 
     @Override
     public void onInitializeClient() {
         ModuleManager.init();
 
-        KeyMapping openKey = new KeyMapping("key.cheats.gui", RIGHT_SHIFT, KeyMapping.Category.MISC);
-        KeyMappingHelper.registerKeyMapping(openKey);
-
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
-            while (openKey.consumeClick()) {
+            // Tuş atamasına bağlı değil: tuşun o an basılı olup olmadığına bakar
+            boolean down = InputConstants.isKeyDown(OPEN_KEY);
+            if (down && !wasDown && mc.player != null) {
                 mc.setScreenAndShow(new ClickGui());
             }
+            wasDown = down;
             ModuleManager.tick(mc);
         });
     }
