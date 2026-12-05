@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "cheats",
+  "version": "${version}",
+  "name": "Cheats",
+  "description": "Kişisel istemci modu (Minecraft 26.3)",
+  "authors": [
+    "alpokurtul"
+  ],
+  "license": "CC0-1.0",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.benim.cheats.CheatsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
