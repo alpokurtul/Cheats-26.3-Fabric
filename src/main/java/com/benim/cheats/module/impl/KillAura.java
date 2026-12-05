@@ -24,7 +24,7 @@ public class KillAura extends Module {
 
     @Override
     public void onTick() {
-        if (mc.screen != null || mc.gameMode == null) return;
+        if (mc.gameMode == null) return;
         LocalPlayer p = mc.player;
 
         LivingEntity target = null;
@@ -54,7 +54,6 @@ public class KillAura extends Module {
 
         face(p, target);
         mc.gameMode.attack(p, target);
-        p.swing(InteractionHand.MAIN_HAND);
     }
 
     private static void face(LocalPlayer p, Entity t) {

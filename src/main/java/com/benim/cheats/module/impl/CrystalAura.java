@@ -27,7 +27,7 @@ public class CrystalAura extends Module {
 
     @Override
     public void onTick() {
-        if (mc.screen != null || mc.gameMode == null) return;
+        if (mc.gameMode == null) return;
         if (++timer < (int) delay.num()) return;
         timer = 0;
 
@@ -48,7 +48,6 @@ public class CrystalAura extends Module {
         for (Entity e : mc.level.entitiesForRendering()) {
             if (e instanceof EndCrystal && me.distanceTo(e) <= r && e.distanceTo(target) <= 6.0f) {
                 mc.gameMode.attack(me, e);
-                me.swing(InteractionHand.MAIN_HAND);
                 return;
             }
         }
@@ -93,6 +92,5 @@ public class CrystalAura extends Module {
 
         Vec3 hitVec = new Vec3(bestPos.getX() + 0.5, bestPos.getY() + 1.0, bestPos.getZ() + 0.5);
         mc.gameMode.useItemOn(mc.player, hand, new BlockHitResult(hitVec, Direction.UP, bestPos, false));
-        me.swing(hand);
     }
 }

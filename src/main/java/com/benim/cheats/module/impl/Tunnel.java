@@ -18,7 +18,7 @@ public class Tunnel extends Module {
 
     @Override
     public void onTick() {
-        if (mc.screen != null || mc.gameMode == null) return;
+        if (mc.gameMode == null) return;
         float yaw = mc.player.getYRot(1.0f);
         Direction dir = Direction.fromYRot(yaw);
         BlockPos feet = mc.player.blockPosition();
@@ -27,9 +27,8 @@ public class Tunnel extends Module {
             for (int h = 0; h <= 1; h++) {
                 BlockPos p = feet.relative(dir, i).above(h);
                 if (mc.level.getBlockState(p).isAir()) continue;
-                if (mc.player.getEyePosition().distanceTo(p.getCenter()) > 5.5) return;
+                if (mc.player.getEyePosition().distanceTo(net.minecraft.world.phys.Vec3.atCenterOf(p)) > 5.5) return;
                 mc.gameMode.continueDestroyBlock(p, dir.getOpposite());
-                mc.player.swing(InteractionHand.MAIN_HAND);
                 return;
             }
         }

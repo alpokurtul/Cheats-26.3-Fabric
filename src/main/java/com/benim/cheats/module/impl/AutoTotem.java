@@ -17,7 +17,7 @@ public class AutoTotem extends Module {
 
     @Override
     public void onTick() {
-        if (mc.screen != null || mc.gameMode == null) return;
+        if (mc.gameMode == null) return;
         if (mc.player.getOffhandItem().getItem() == Items.TOTEM_OF_UNDYING) return;
         if (++timer < 2) return;
         timer = 0;

@@ -18,7 +18,7 @@ public class AutoShield extends Module {
 
     @Override
     public void onTick() {
-        if (mc.screen != null) return;
+        
         boolean shield = mc.player.getMainHandItem().getItem() == Items.SHIELD
                 || mc.player.getOffhandItem().getItem() == Items.SHIELD;
         boolean threat = false;
