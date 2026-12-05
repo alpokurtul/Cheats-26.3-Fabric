@@ -1,6 +1,9 @@
 package com.benim.cheats.module.impl;
 
-import com.benim.cheats.module.*;
+import com.benim.cheats.module.Category;
+import com.benim.cheats.module.Module;
+import com.benim.cheats.module.MoveUtil;
+import com.benim.cheats.module.Setting;
 import net.minecraft.world.phys.Vec3;
 
 public class Jesus extends Module {
