@@ -1,0 +1,4 @@
+name: MapPreview
+version: 1.0.0
+main: com.benim.mappreview.MapPreviewPlugin
+api-version: '26.3'

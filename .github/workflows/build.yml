@@ -15,3 +15,18 @@ jobs:
         with:
           name: cheats-26.3-fabric
           path: build/libs/*.jar
+
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+      - run: mvn -B package
+        working-directory: server
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mappreview-server
+          path: server/target/*.jar
