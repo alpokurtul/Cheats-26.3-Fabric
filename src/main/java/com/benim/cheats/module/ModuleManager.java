@@ -39,7 +39,19 @@ public final class ModuleManager {
     public static void tick(Minecraft mc) {
         if (mc.player == null || mc.level == null) return;
         for (Module m : MODULES) {
-            if (m.isEnabled()) m.onTick();
+            if (!m.isEnabled()) continue;
+            if (!m.ticked) {
+                m.ticked = true;
+                System.out.println("[Cheats] " + m.name + " ilk tick çalıştı");
+            }
+            try {
+                m.onTick();
+            } catch (Throwable t) {
+                if (m.errors++ < 3) {
+                    System.out.println("[Cheats] " + m.name + " hata:");
+                    t.printStackTrace(System.out);
+                }
+            }
         }
     }
 }

@@ -11,6 +11,8 @@ public abstract class Module {
     public final List<Setting> settings = new ArrayList<>();
     protected final Minecraft mc = Minecraft.getInstance();
     private boolean enabled;
+    public boolean ticked;
+    public int errors;
 
     protected Module(String name, Category category) {
         this.name = name;
@@ -33,6 +35,7 @@ public abstract class Module {
     public void setEnabled(boolean value) {
         if (value == enabled) return;
         enabled = value;
+        System.out.println("[Cheats] " + name + (value ? " AÇIK" : " KAPALI"));
         if (value) onEnable();
         else onDisable();
     }
