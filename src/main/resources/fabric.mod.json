@@ -1,26 +1,20 @@
 {
   "schemaVersion": 1,
-  "id": "cheats",
+  "id": "mappreview",
   "version": "${version}",
-  "name": "Cheats",
-  "description": "Kişisel istemci modu (Minecraft 26.3)",
-  "authors": [
-    "alpokurtul"
-  ],
+  "name": "MapArt Preview",
+  "description": "Eşyayı almadan harita (map art) önizlemesi gösterir",
+  "authors": ["alpokurtul"],
   "license": "CC0-1.0",
   "environment": "client",
   "entrypoints": {
-    "client": [
-      "com.benim.cheats.CheatsClient"
-    ]
+    "client": ["com.benim.mappreview.MapPreviewClient"]
   },
+  "mixins": ["mappreview.mixins.json"],
   "depends": {
     "fabricloader": ">=0.19.5",
     "minecraft": "~26.3",
     "java": ">=25",
     "fabric-api": "*"
-  },
-  "mixins": [
-    "cheats.mixins.json"
-  ]
+  }
 }
