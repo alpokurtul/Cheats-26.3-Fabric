@@ -8,8 +8,8 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 
 public class CheatsClient implements ClientModInitializer {
-    /** GLFW_KEY_RIGHT_SHIFT */
-    private static final int OPEN_KEY = 344;
+    /** SDL_SCANCODE_RSHIFT. InputConstants.isKeyDown SDL tarama kodu ister, GLFW kodu değil. */
+    private static final int OPEN_KEY = 229;
     private boolean wasDown;
 
     @Override
