@@ -11,9 +11,6 @@ jobs:
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew build
-      - name: API dump
-        if: always()
-        run: bash scripts/apidump.sh
       - uses: actions/upload-artifact@v4
         with:
           name: cheats-26.3-fabric
