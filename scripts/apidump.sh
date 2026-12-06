@@ -19,3 +19,9 @@ d com.mojang.blaze3d.platform.InputConstants 'isKeyDown|getKey|===|KEY_RSHIFT|Ty
 d com.mojang.blaze3d.platform.Window 'getWindow|handle|===|getHandle'
 d net.minecraft.client.Minecraft 'keyboardHandler|getWindow|===|screen|Screen'
 d net.minecraft.client.KeyboardHandler 'keyPress|===|handleKeybinds|setup'
+echo "=== CHECK isKeyDown bytecode ==="
+javap -p -c -cp "$JAR" com.mojang.blaze3d.platform.InputConstants 2>&1 | grep -A14 'boolean isKeyDown(int)' | cut -c1-200
+echo "=== CHECK Minecraft screen members ==="
+javap -p -cp "$JAR" net.minecraft.client.Minecraft 2>&1 | grep -i -E 'screen|gui' | cut -c1-200
+echo "=== CHECK Entity glow ==="
+javap -p -cp "$JAR" net.minecraft.world.entity.Entity 2>&1 | grep -i glow | cut -c1-200
